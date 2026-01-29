@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mayor o menor de edad</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #333;
+            font-weight: bold;
+        }
+
+        .bloque {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            max-width: 500px;
+            box-shadow: 0 0 10px black;
+        }
+
+        input {
+            width: 70px;
+            padding: 5px;
+            margin-left: 10px;
+        }
+
+        button {
+            margin-left: 10px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        #mensaje {
+            margin-top: 15px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        pre {
+            background-color: #222;
+            color: #0f0;
+            padding: 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Ejercicio 1: Mayor o menor de edad</h1>
+    <!-- Enunciado ejercicio -->
+    <div class="bloque">
+        <strong>Enunciado:</strong>
+        <p>
+            Crea un programa en JavaScript que:<br>
+            a. Declare una variable llamada edad.<br>
+            b. Permita introducir una edad entre 1 y 100.<br>
+            c. Si la edad es mayor o igual a 18, muestre el mensaje:
+            "Eres mayor de edad".<br>
+            d. En caso contrario, muestre:
+            "Eres menor de edad".
+        </p>
+    </div>
+
+    <!-- Introducir edad -->
+    <div class="bloque">
+        <label for="edad">Introduce tu edad:</label>
+        <input type="number" id="edad" min="1" max="100">
+        <button onclick="comprobarEdad()">Comprobar</button>
+        <!-- Mensaje mayor o meno de edad-->
+        <div id="mensaje"></div>
+    </div>
+
+    <!-- Muestra el código en el HTML -->
+    <div class="bloque">
+        <strong>Código JavaScript utilizado:</strong>
+
+        <pre>
+let edad;
+
+edad = document.getElementById("edad").value;
+
+if (edad >= 18) {
+    mensaje.innerHTML = "Eres mayor de edad";
+} else {
+    mensaje.innerHTML = "Eres menor de edad";
+}
+        </pre>
+    </div>
+
+    <!-- Codigo JavaScript -->
+    <script>
+        function comprobarEdad() {
+            let edad;
+            edad = document.getElementById("edad").value;
+
+            // Accedemos al id donde mostramos el mensaje
+            if (edad >= 18) {
+                mensaje.innerHTML = "Eres mayor de edad";
+            } else {
+                mensaje.innerHTML = "Eres menor de edad";
+            }
+        }
+    </script>
+
+</body>
+
+</html>

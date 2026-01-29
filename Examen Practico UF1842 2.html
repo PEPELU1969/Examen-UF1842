@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen JavaScript - Arrays</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .bloque {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            max-width: 600px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        ul {
+            margin-top: 10px;
+        }
+
+        pre {
+            background-color: #222;
+            color: #0f0;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        #resultado {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Ejercicio 2: Arrays y bucles</h1>
+    <!-- Enunciado -->
+    <div class="bloque">
+        <strong>Enunciado:</strong>
+        <p>
+            Dado el siguiente array:<br>
+            let numeros = [3, 7, 2, 9, 5, 10];<br><br>
+            a. Recorre el array usando un bucle for.<br>
+            b. Calcula la suma total de los números.<br>
+            c. Genera dinámicamente una lista HTML
+            (ul con un li por cada número).
+        </p>
+    </div>
+
+    <div class="bloque">
+        <button onclick="resolver()">Ejecutar programa</button>
+        <p id="resultado"></p>
+        <ul id="lista"></ul>
+    </div>
+
+    <div class="bloque">
+        <strong>Código JavaScript:</strong>
+        <pre>
+let numeros = [3, 7, 2, 9, 5, 10];
+let suma = 0;
+
+for (let i = 0; i < numeros.length; i++) {
+    suma = suma + numeros[i];
+}
+        </pre>
+    </div>
+
+    <script>
+        function resolver() {
+            let numeros = [3, 7, 2, 9, 5, 10];
+            let suma = 0;
+
+            // Elementos del DOM
+            let lista = document.getElementById("lista");
+            let resultado = document.getElementById("resultado");
+
+            // Limpiamos resultados previos
+            lista.innerHTML = "";
+            resultado.textContent = "";
+
+            // a. Recorrer el array con un for
+            for (let i = 0; i < numeros.length; i++) {
+                suma = suma + numeros[i];
+                let li = document.createElement("li");
+                li.textContent = numeros[i];
+                lista.appendChild(li);
+            }
+
+            // Mostrar la suma total
+            resultado.textContent = "Suma total: " + suma;
+        }
+    </script>
+
+</body>
+
+</html>

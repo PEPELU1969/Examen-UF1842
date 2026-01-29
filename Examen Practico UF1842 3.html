@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de calificaciones</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .bloque {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            max-width: 650px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        ul {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Ejercicio 3: Gestión de calificaciones</h1>
+
+    <!-- Enunciado del problema -->
+    <div class="bloque">
+        <strong>Enunciado:</strong>
+        <p>
+            Crea un programa en JavaScript que gestione las calificaciones de un alumno
+            usando una o más funciones.<br><br>
+            1. Crea una función llamada calcularResultado.<br>
+            2. La función recibe un array con las notas del alumno.<br>
+            3. Calcula la media de las notas.<br>
+            4. Determina si el alumno está aprobado o suspenso (media >= 5).<br>
+            5. Determina la calificación final:<br>
+            - Media < 5 → Insuficiente<br>
+            - Media >= 5 y < 7 → Suficiente<br>
+            - Media >= 7 y < 9 → Notable<br>
+            - Media >= 9 → Sobresaliente<br>
+            6. La función devuelve un array con:
+            [media, estado, calificacion]<br>
+            7. Muestra el resultado por consola y en el HTML.
+        </p>
+    </div>
+
+    <!-- Div para mostrar los resultados -->
+    <div class="bloque">
+        <button onclick="ejecutar()">Ejecutar programa</button>
+
+        <ul id="lista-notas"></ul>
+        <p id="resultado"></p>
+    </div>
+
+    <!-- Código JavaScript -->
+    <script>
+
+        function ejecutar() {
+            // Array con las notas de prueba
+            let notas = [6, 7, 8, 5, 9];
+
+            // Llamo a la función que calcula
+            let resultado = calcularResultado(notas);
+            //La función retorna los resultados
+
+            // Muestro resultados por la consola del navegador
+            console.log("Notas:", notas);
+            console.log("Media:", resultado[0]);
+            console.log("Estado:", resultado[1]);
+            console.log("Calificación:", resultado[2]);
+
+            // Accedemos al DOM Y mostramos los resultados
+            let lista = document.getElementById("lista-notas");
+            let texto = document.getElementById("resultado");
+
+            lista.innerHTML = "";
+
+            for (let i = 0; i < notas.length; i++) {
+                let li = document.createElement("li");
+                li.textContent = "Nota " + (i + 1) + ": " + notas[i];
+                lista.appendChild(li);
+            }
+
+            texto.innerHTML =
+                "Media: " + resultado[0] + "<br>" +
+                "Estado: " + resultado[1] + "<br>" +
+                "Calificación: " + resultado[2];
+        }
+
+        // Función que calcula el resultado del alumno
+        function calcularResultado(notas) {
+
+            // Variable acumuladora
+            let suma = 0;
+
+            // Recorremos el array para sumar las notas
+            for (let i = 0; i < notas.length; i++) {
+                suma = suma + notas[i];
+            }
+
+            // Calculamos la media
+            let media = suma / notas.length;
+
+            // Variables para estado y calificación
+            let estado;
+            let calificacion;
+
+            // Determinamos el resultado según la media
+            if (media < 5) {
+                estado = "Suspenso";
+                calificacion = "Insuficiente";
+            } else if (media < 7) {
+                estado = "Aprobado";
+                calificacion = "Suficiente";
+            } else if (media < 9) {
+                estado = "Aprobado";
+                calificacion = "Notable";
+            } else {
+                estado = "Aprobado";
+                calificacion = "Sobresaliente";
+            }
+
+            // Devolvemos un array con los resultados
+            return [media, estado, calificacion];
+        }
+
+    </script>
+
+</body>
+
+</html>
